@@ -1,0 +1,23 @@
+services:
+  zoraxy:
+    image: zoraxydocker/zoraxy:latest
+    container_name: zoraxy
+    restart: unless-stopped
+    ports:
+      - "80:80"     # HTTP κίνηση
+      - "443:443"   # HTTPS κίνηση
+      - "8000:8000" # Το UI για να το ρυθμίζεις
+    volumes:
+      - /home/deck/zoraxy/data/config:/opt/zoraxy/config/
+      - /home/deck/zoraxy/data/plugin:/opt/zoraxy/plugin/
+      - /var/run/docker.sock:/var/run/docker.sock
+    # Σημαντικό: Για να βλέπει τα άλλα containers, 
+    # σύνδεσέ το στο ίδιο δίκτυο με αυτά.
+    networks:
+      - homelab
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  homelab:
+    external: true

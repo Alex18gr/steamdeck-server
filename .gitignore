@@ -1,0 +1,285 @@
+# ========================================
+# Steam Deck Docker Server - .gitignore
+# ========================================
+
+# ==================
+# Docker Related
+# ==================
+
+# Docker volumes and persistent data
+**/data/
+**/config/
+**/volumes/
+**/storage/
+
+# Docker environment files with secrets
+.env
+.env.local
+.env.*.local
+**/.env
+
+# Docker compose override files (may contain local configs)
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# Docker build cache
+.dockerignore
+
+# Container logs
+**/*.log
+**/logs/
+
+# ==================
+# Service-Specific Data
+# ==================
+
+# AdGuard Home
+adguard/data/
+adguard/work/
+adguard/conf/
+adguard/AdGuardHome.yaml
+
+# Nginx Proxy Manager
+nginx-proxy-manager/data/
+nginx-proxy-manager/letsencrypt/
+nginx-proxy-manager/mysql/
+
+# Portainer
+portainer/data/
+portainer/portainer_data/
+
+# Zoraxy
+zoraxy/data/
+zoraxy/config/
+
+# ==================
+# IDE & Editors
+# ==================
+
+# JetBrains IDEs (IntelliJ IDEA, PyCharm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+out/
+
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+
+# Vim
+*.swp
+*.swo
+*~
+.*.swp
+.*.swo
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ==================
+# Operating System
+# ==================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================
+# Security & Secrets
+# ==================
+
+# SSH keys
+*.pem
+*.key
+*.pub
+id_rsa*
+id_ed25519*
+
+# SSL/TLS certificates
+*.crt
+*.cer
+*.ca-bundle
+*.p7b
+*.p7s
+*.pfx
+*.p12
+
+# Password files
+passwords.txt
+secrets.txt
+credentials.yml
+credentials.json
+
+# Token files
+*.token
+.token
+
+# ==================
+# Backup & Temporary Files
+# ==================
+
+# Backups
+*.backup
+*.bak
+*.old
+*.orig
+*_backup
+backup/
+backups/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+cache/
+
+# Archives (if you don't want to track them)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ==================
+# Database Files
+# ==================
+
+# SQLite databases (may contain sensitive data)
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# MySQL/MariaDB
+*.sql
+mysql/
+
+# PostgreSQL
+*.psql
+postgres/
+
+# ==================
+# Kubernetes (K3s)
+# ==================
+
+# Kubeconfig files
+kubeconfig
+*.kubeconfig
+.kube/config
+
+# K3s data
+k3s/
+k3s-data/
+
+# Helm
+.helm/
+*.tgz
+
+# ==================
+# ZFS Snapshots & Data
+# ==================
+
+# ZFS exports
+*.zfs
+zfs-backup/
+
+# ==================
+# Monitoring & Logs
+# ==================
+
+# Application logs
+*.log
+*.log.*
+logs/
+log/
+
+# Monitoring data
+prometheus/data/
+grafana/data/
+
+# ==================
+# Build & Distribution
+# ==================
+
+# Distribution folders
+dist/
+build/
+target/
+
+# Compiled files
+*.pyc
+*.pyo
+__pycache__/
+
+# ==================
+# Documentation Build
+# ==================
+
+# Sphinx documentation
+docs/_build/
+docs/.doctrees/
+
+# MkDocs
+site/
+
+# ==================
+# Personal & Local
+# ==================
+
+# Personal notes (keep private)
+NOTES.txt
+TODO.txt
+personal/
+
+# Local testing
+test/
+testing/
+local/
+
+# Custom scripts with sensitive info
+*_local.sh
+*_private.sh
+
+# ==================
+# Network & Config
+# ==================
+
+# Network configuration with IPs
+network-config.yml
+hosts.local
+
+# Steam Deck specific
+steamdeck-local.conf
+
+# ==================
+# End of .gitignore
+# ==================
