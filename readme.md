@@ -26,11 +26,25 @@ The setup leverages Docker containerization to deploy essential network and web 
 
 ## 🏗️ Architecture
 
-...
+The project follows a modular, containerized architecture optimized for the Steam Deck's hardware:
+
+- **Host Layer**: Ubuntu Linux (Dual-boot) providing a stable LTS base for server operations.
+- **Storage Layer**: Docker with optional **ZFS** support for snapshots, compression, and data integrity—crucial for Steam Deck's storage constraints.
+- **Orchestration**: **Docker Compose** for service definition and **Portainer** for visual management. **K3s** support is also available for more advanced Kubernetes-based deployments.
+- **Network Layer**:
+    - **DNS Level**: **AdGuard Home** acts as the network's DNS server, providing ad-blocking and privacy.
+    - **Edge/Proxy**: **Nginx Proxy Manager** (or **Zoraxy**) handles SSL termination (Let's Encrypt) and routes traffic to internal containers.
+    - **Internal**: A dedicated Docker network (`homelab`) ensures secure and isolated inter-service communication.
 
 ## 📁 Project Structure
 
-...
+| Directory | Description |
+|-----------|-------------|
+| [`adguard/`](./adguard/) | Network-wide ad and tracker blocking via AdGuard Home. |
+| [`nginx-proxy-manager/`](./nginx-proxy-manager/) | Centralized reverse proxy with a web UI and automated SSL management. |
+| [`portainer/`](./portainer/) | Visual interface for managing Docker containers, images, and networks. |
+| [`zoraxy/`](./zoraxy/) | A lightweight, versatile reverse proxy and HTTP gateway alternative. |
+| [`docs/`](./docs/) | Comprehensive documentation including installation guides and technical notes. |
 
 Each directory is self-contained and can be deployed independently or as part of the full stack.
 
